@@ -9,12 +9,13 @@ Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, **
 - **Wallpaper:** `Pictures/wallhaven-8g9kxk.jpg` (3840×2160), shown in `fill` mode
 - **Topbar:** translucent 32px Waybar strip with tags, focused window title, and clock
 - **Dock:** translucent centered Waybar taskbar pill at the bottom
+- **Layout:** scroller only on tags 1–9 (PaperWM-style horizontal strip; 80% columns, full-width single window)
 
 ## Contents
 
 ```text
 .config/
-├── mango/config.conf   # MangoWM: theme, keybindings, autostart, Italian layout
+├── mango/config.conf   # MangoWM: scroller layout, theme, keybindings, autostart
 ├── foot/foot.ini       # Foot: font and lime-on-dark color scheme
 ├── fuzzel/fuzzel.ini   # Fuzzel: font, layout, and lime-on-dark theme
 └── waybar/
@@ -59,6 +60,14 @@ Both bars are Waybar instances started by MangoWM. Their translucent dark backgr
 - **Topbar clock:** time (`HH:MM`); hover for the full date.
 - **Dock:** left click activates an app, middle or right click closes it, and hovering shows the window title. The active app has a lime outline.
 
+## Scroller layout
+
+All nine tags use MangoWM's `scroller` layout, and no other layout is bound. A single window fills the work area; additional windows open as 80%-width columns in a horizontal strip whose view follows focus.
+
+- Column widths can be cycled through `0.5`, `0.8`, and `1.0`, or expanded to full width.
+- Columns can hold stacked windows; use the scroller stack bindings below to add or remove a window from a stack.
+- Existing focus and move bindings operate on the strip: left/right focus scrolls between columns, and move swaps the focused window with its neighbor.
+
 ## Keybindings
 
 `MOD` is the Super (Windows/Command) key.
@@ -69,14 +78,16 @@ Both bars are Waybar instances started by MangoWM. Their translucent dark backgr
 | `Super+Space` | Launch Fuzzel |
 | `Super+Q` | Close active window |
 | `Super+Shift+Q` | Quit MangoWM |
-| `Super+Arrows` | Focus window in direction |
-| `Super+Shift+Arrows` | Move window in direction |
+| `Super+Arrows` | Focus window in direction / scroll along the strip |
+| `Super+Shift+Arrows` | Swap focused window with neighbor in direction |
+| `Super+W` | Cycle column width preset (`0.5`, `0.8`, `1.0`) |
+| `Super+E` | Expand focused column to full width |
+| `Super+Ctrl+Arrows` | Move window into/out of a scroller stack |
 | `Super+1` … `Super+9` | Switch to tag 1–9 |
 | `Super+Shift+1` … `Super+Shift+9` | Move window to tag 1–9 |
 | `Super+F` | Toggle fullscreen |
 | `Super+Shift+Space` | Toggle floating |
 | `Super+Tab` | Toggle workspace overview |
-| `Super+N` | Cycle layout |
 | `Super+R` | Reload config |
 | `Super+Left drag` | Move window |
 | `Super+Right drag` | Resize window |
