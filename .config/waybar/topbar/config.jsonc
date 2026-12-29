@@ -1,0 +1,27 @@
+{
+  "name": "topbar",
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 6,
+  "exclusive": true,
+  "modules-left": ["mango/workspaces"],
+  "modules-center": ["mango/window"],
+  "modules-right": ["clock"],
+  "mango/workspaces": {
+    "format": "{value}",
+    "disable-markup": true,
+    "on-click": "activate",
+    "on-click-right": "toggle",
+    "overview-label": "overview"
+  },
+  "mango/window": {
+    "format": "{title}",
+    "max-length": 64
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A %d %B %Y}",
+    "interval": 30
+  }
+}

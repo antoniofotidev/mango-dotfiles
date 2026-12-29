@@ -1,0 +1,21 @@
+{
+  "name": "dock",
+  "layer": "top",
+  "position": "bottom",
+  "width": 320,
+  "height": 52,
+  "spacing": 0,
+  "margin-bottom": 12,
+  "exclusive": true,
+  "modules-center": ["wlr/taskbar"],
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 22,
+    "icon-theme": ["Adwaita", "hicolor"],
+    "tooltip": true,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "on-click-right": "close"
+  }
+}

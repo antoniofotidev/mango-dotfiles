@@ -1,12 +1,14 @@
 # MangoWM dotfiles
 
-Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, and **swaybg**.
+Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, **Waybar**, and **swaybg**.
 
 - **Modifier key:** Super (`MOD = Super`; no Alt bindings)
 - **Keyboard layout:** Italian (`xkb_rules_layout=it`)
 - **Accent color:** lime green (`#B6F36B`) on a dark background
 - **Font:** JetBrainsMono Nerd Font Mono
 - **Wallpaper:** `Pictures/wallhaven-8g9kxk.jpg` (3840×2160), shown in `fill` mode
+- **Topbar:** translucent 32px Waybar strip with tags, focused window title, and clock
+- **Dock:** translucent centered Waybar taskbar pill at the bottom
 
 ## Contents
 
@@ -14,7 +16,14 @@ Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, an
 .config/
 ├── mango/config.conf   # MangoWM: theme, keybindings, autostart, Italian layout
 ├── foot/foot.ini       # Foot: font and lime-on-dark color scheme
-└── fuzzel/fuzzel.ini   # Fuzzel: font, layout, and lime-on-dark theme
+├── fuzzel/fuzzel.ini   # Fuzzel: font, layout, and lime-on-dark theme
+└── waybar/
+    ├── topbar/
+    │   ├── config.jsonc
+    │   └── style.css
+    └── dock/
+        ├── config.jsonc
+        └── style.css
 Pictures/
 └── wallhaven-8g9kxk.jpg
 ```
@@ -24,10 +33,8 @@ Pictures/
 Install the desktop components and font:
 
 ```bash
-sudo pacman -S --needed mangowm foot fuzzel swaybg ttf-jetbrains-mono-nerd
+sudo pacman -S --needed mangowm foot fuzzel swaybg waybar ttf-jetbrains-mono-nerd
 ```
-
-> **Note:** `config.conf` currently launches swaybg from `/home/ant/.local/bin/swaybg`, where it was installed from the official Arch package because `sudo` was unavailable at setup time. After installing the `swaybg` package system-wide, update the `exec_once` line in `.config/mango/config.conf` to use `swaybg` (or `/usr/bin/swaybg`).
 
 ## Restore
 
@@ -39,9 +46,18 @@ cp -r .config Pictures "$HOME"/
 
 This overwrites files with the same names, so back up any existing configs first.
 
-If you use a different home directory or place `swaybg` elsewhere, update the `exec_once` line at the top of `.config/mango/config.conf`.
+The autostart lines in `.config/mango/config.conf` and the MangoWM keybindings use absolute paths under `/home/ant`. If you use a different home directory, update those paths after copying.
 
 Then start MangoWM by selecting the **Mango** session at the login screen or running `mango` from a TTY.
+
+## Topbar and dock
+
+Both bars are Waybar instances started by MangoWM. Their translucent dark backgrounds let the wallpaper show through (MangoWM blur is disabled), with lime accents matching Foot and Fuzzel.
+
+- **Topbar tags 1–9:** left click switches to a tag; right click toggles the tag (`toggleview`). The active tag is lime, and the bar shows an `overview` button while the workspace overview is open.
+- **Topbar center:** title of the focused window.
+- **Topbar clock:** time (`HH:MM`); hover for the full date.
+- **Dock:** left click activates an app, middle or right click closes it, and hovering shows the window title. The active app has a lime outline.
 
 ## Keybindings
 
@@ -71,4 +87,6 @@ Then start MangoWM by selecting the **Mango** session at the login screen or run
 mango -c ~/.config/mango/config.conf -p
 foot --check-config
 fuzzel --check-config
+python -m json.tool ~/.config/waybar/topbar/config.jsonc >/dev/null
+python -m json.tool ~/.config/waybar/dock/config.jsonc >/dev/null
 ```
