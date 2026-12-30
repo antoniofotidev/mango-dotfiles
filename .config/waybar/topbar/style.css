@@ -9,7 +9,8 @@
 window#waybar.topbar {
     background-color: rgba(16, 20, 14, 0.55);
     color: #e8f0dc;
-    border-bottom: 1px solid rgba(182, 243, 107, 0.28);
+    border: 1px solid rgba(182, 243, 107, 0.28);
+    border-radius: 16px;
 }
 
 #workspaces {

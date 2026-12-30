@@ -8,7 +8,7 @@ Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, **
 - **Accent color:** lime green (`#B6F36B`) on a dark background
 - **Font:** JetBrainsMono Nerd Font Mono
 - **Wallpaper:** `Pictures/wallhaven-8g9kxk.jpg` (3840×2160), shown in `fill` mode
-- **Topbar:** translucent 32px Waybar strip with tags, focused window title, and clock
+- **Topbar:** floating translucent 32px Waybar bar with 16px rounded corners, tags, focused window title, and clock
 - **Dock:** translucent centered Waybar taskbar pill at the bottom
 - **Login screen:** ly (TUI) with the same lime-on-dark palette, a `mango` box title, a `HH:MM` clock, and a muted ColorMix background
 - **Layout:** scroller only on tags 1–9 (PaperWM-style horizontal strip; 80% columns, full-width single window)
@@ -67,7 +67,7 @@ Then start MangoWM by selecting the **Mango** session at the login screen or run
 
 ## Topbar and dock
 
-Both bars are Waybar instances started by MangoWM. Their translucent dark backgrounds let the wallpaper show through unblurred (MangoWM blur applies to windows only), with lime accents matching Foot and Fuzzel.
+Both bars are Waybar instances started by MangoWM. Their translucent dark backgrounds let the wallpaper show through unblurred (MangoWM blur applies to windows only), with lime accents matching Foot and Fuzzel. The topbar floats 8px from the top and 12px from the sides, and the dock floats 12px from the bottom; both have 16px rounded corners and a thin lime border.
 
 - **Topbar tags 1–9:** left click switches to a tag; right click toggles the tag (`toggleview`). The active tag is lime, and the bar shows an `overview` button while the workspace overview is open.
 - **Topbar center:** title of the focused window.
