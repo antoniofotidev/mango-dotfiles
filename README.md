@@ -3,22 +3,24 @@
 Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, **Waybar**, **swaybg**, and the **ly** login screen.
 
 - **Modifier key:** Super (`MOD = Super`; no Alt bindings)
-- **Keyboard layout:** Italian (`xkb_rules_layout=it`)
+- **Keyboard layout:** US (`xkb_rules_layout=us`)
+- **Display:** `eDP-1` at 2× scale (2880×1800 native, 1440×900 logical)
 - **Accent color:** lime green (`#B6F36B`) on a dark background
 - **Font:** JetBrainsMono Nerd Font Mono
 - **Wallpaper:** `Pictures/wallhaven-8g9kxk.jpg` (3840×2160), shown in `fill` mode
 - **Topbar:** translucent 32px Waybar strip with tags, focused window title, and clock
 - **Dock:** translucent centered Waybar taskbar pill at the bottom
-- **Login screen:** ly (TUI) with the same lime-on-dark palette, a `mango` box title, and a `HH:MM` clock
+- **Login screen:** ly (TUI) with the same lime-on-dark palette, a `mango` box title, a `HH:MM` clock, and a muted ColorMix background
 - **Layout:** scroller only on tags 1–9 (PaperWM-style horizontal strip; 80% columns, full-width single window)
+- **Motion:** quick, soft transitions in MangoWM; Fuzzel and Foot inherit them
 
 ## Contents
 
 ```text
 .config/
-├── mango/config.conf   # MangoWM: scroller layout, theme, keybindings, autostart
+├── mango/config.conf   # MangoWM: layout, theme, motion, layer rules, keybindings
 ├── foot/foot.ini       # Foot: font and lime-on-dark color scheme
-├── fuzzel/fuzzel.ini   # Fuzzel: font, layout, and lime-on-dark theme
+├── fuzzel/fuzzel.ini   # Fuzzel: font, layout, namespace, and lime-on-dark theme
 └── waybar/
     ├── topbar/
     │   ├── config.jsonc
@@ -27,7 +29,7 @@ Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, **
         ├── config.jsonc
         └── style.css
 ly/
-├── config.ini          # ly: lime-on-dark TUI theme (/etc/ly/config.ini)
+├── config.ini          # ly: lime-on-dark TUI theme + muted ColorMix (/etc/ly/config.ini)
 └── startup.sh          # ly: sets the TTY 16-color palette to the theme (/etc/ly/startup.sh)
 Pictures/
 └── wallhaven-8g9kxk.jpg
@@ -71,14 +73,24 @@ Both bars are Waybar instances started by MangoWM. Their translucent dark backgr
 - **Topbar clock:** time (`HH:MM`); hover for the full date.
 - **Dock:** left click activates an app, middle or right click closes it, and hovering shows the window title. The active app has a lime outline.
 
+## Motion
+
+Animations are compositor-driven and restrained: quick ease-out entrances, faster exits, no bounce, and blur/shadows stay off.
+
+- **MangoWM:** windows open with a `200 ms` slide + fade and close with a `150 ms` slide + fade. Layout movement takes `220 ms`, tag switches `240 ms`, focus cross-fades in `140 ms` (unfocused windows sit at `0.94` opacity), and the workspace overview uses `200 ms` open, `150 ms` close, and `260 ms` scrolling. Entry/movement curves are `0.22,1,0.36,1`; exits use `0.4,0,1,1`.
+- **Fuzzel:** Fuzzel has no native transitions of its own. It sets `namespace=fuzzel`, and MangoWM opens it with a subtle zoom (94% → 100%) + fade and closes it with a quick fade.
+- **Foot:** Foot has no native transition settings and keeps its cursor steady. Its windows get MangoWM's open/close, scroller, tag, focus, and overview motion automatically.
+- **Waybar:** explicitly excluded from layer animations, so the bars stay still when MangoWM reloads or restarts them.
+- **ly:** slow ColorMix (`60 ms` frames) using the black, bright-black, and black palette entries, so the background flows in dark olive/black while the solid login box and lime border stay crisp.
+
 ## Ly login screen
 
 `ly/` holds the TUI login theme, installed under `/etc/ly/` (ly reads its config there, not from `~/.config`).
 
 - **Palette:** background `#10140e` (Foot background / Mango `root_color`), text `#e8f0dc` (Foot foreground), lime border `#b6f36b` (Mango focus / Fuzzel border), pink errors `#ff7a90` (Mango urgent / Foot red).
 - **Box:** lime frame centered on the screen, with `─ mango ─` embedded in the top border as the title. Session, login, and password rows are left-aligned like the other apps.
-- **Chrome:** `F1`/`F2`/`F7`/brightness key hints top-left, `HH:MM` clock top-right (same as the Waybar topbar); the `Ly version ...` line is hidden, key hints and lock indicators stay on, and no background animation is used.
-- **TTY palette:** the Linux console only has 16 colors (24-bit color codes are snapped to the nearest palette entry), so ly runs in eight-color mode (`full_color = false`) and `startup.sh` maps those 16 ANSI colors to the theme: black `#10140e`, red `#ff7a90`, green `#b6f36b`, white `#e8f0dc`, the rest from Foot. Errors use plain red rather than bold because the console renders bold as the bright palette entry.
+- **Chrome:** `F1`/`F2`/`F7`/brightness key hints top-left, `HH:MM` clock top-right (same as the Waybar topbar); the `Ly version ...` line is hidden, key hints and lock indicators stay on, and the background uses the muted ColorMix flow described under [Motion](#motion).
+- **TTY palette:** the Linux console only has 16 colors (24-bit color codes are snapped to the nearest palette entry), so ly runs in eight-color mode (`full_color = false`) and `startup.sh` maps those 16 ANSI colors to the theme: black `#10140e`, red `#ff7a90`, green `#b6f36b`, white `#e8f0dc`, the rest from Foot. Errors use plain red rather than bold because the console renders bold as the bright palette entry. ColorMix uses termbox color IDs in this mode: `1` for black and `0x40000001` (`TB_BRIGHT | TB_BLACK`) for bright black `#6f7f62`.
 
 ly 1.4.1 only themes `bg`, `fg`, `border_fg`, `error_bg`, and `error_fg`; all text (labels, inputs, hints, clock) uses `fg`, and a TTY box has square corners and the kernel console font, so there is no lime per-widget accent, border radius, or JetBrains Mono at the login prompt.
 
