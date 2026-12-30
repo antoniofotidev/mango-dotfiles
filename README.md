@@ -12,6 +12,7 @@ Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, **
 - **Dock:** translucent centered Waybar taskbar pill at the bottom
 - **Login screen:** ly (TUI) with the same lime-on-dark palette, a `mango` box title, a `HH:MM` clock, and a muted ColorMix background
 - **Layout:** scroller only on tags 1–9 (PaperWM-style horizontal strip; 80% columns, full-width single window)
+- **Foot:** frosted-glass background (`alpha=0.88`) with MangoWM blur; text stays opaque
 - **Motion:** quick, soft transitions in MangoWM; Fuzzel and Foot inherit them
 
 ## Contents
@@ -19,7 +20,7 @@ Minimal Wayland desktop configuration: **MangoWM** with **Foot**, **Fuzzel**, **
 ```text
 .config/
 ├── mango/config.conf   # MangoWM: layout, theme, motion, layer rules, keybindings
-├── foot/foot.ini       # Foot: font and lime-on-dark color scheme
+├── foot/foot.ini       # Foot: font, frosted background, and lime-on-dark colors
 ├── fuzzel/fuzzel.ini   # Fuzzel: font, layout, namespace, and lime-on-dark theme
 └── waybar/
     ├── topbar/
@@ -66,7 +67,7 @@ Then start MangoWM by selecting the **Mango** session at the login screen or run
 
 ## Topbar and dock
 
-Both bars are Waybar instances started by MangoWM. Their translucent dark backgrounds let the wallpaper show through (MangoWM blur is disabled), with lime accents matching Foot and Fuzzel.
+Both bars are Waybar instances started by MangoWM. Their translucent dark backgrounds let the wallpaper show through unblurred (MangoWM blur applies to windows only), with lime accents matching Foot and Fuzzel.
 
 - **Topbar tags 1–9:** left click switches to a tag; right click toggles the tag (`toggleview`). The active tag is lime, and the bar shows an `overview` button while the workspace overview is open.
 - **Topbar center:** title of the focused window.
@@ -75,11 +76,11 @@ Both bars are Waybar instances started by MangoWM. Their translucent dark backgr
 
 ## Motion
 
-Animations are compositor-driven and restrained: quick ease-out entrances, faster exits, no bounce, and blur/shadows stay off.
+Animations are compositor-driven and restrained: quick ease-out entrances, faster exits, no bounce, and shadows stay off.
 
 - **MangoWM:** windows open with a `200 ms` slide + fade and close with a `150 ms` slide + fade. Layout movement takes `220 ms`, tag switches `240 ms`, focus cross-fades in `140 ms` (unfocused windows sit at `0.94` opacity), and the workspace overview uses `200 ms` open, `150 ms` close, and `260 ms` scrolling. Entry/movement curves are `0.22,1,0.36,1`; exits use `0.4,0,1,1`.
 - **Fuzzel:** Fuzzel has no native transitions of its own. It sets `namespace=fuzzel`, and MangoWM opens it with a subtle zoom (94% → 100%) + fade and closes it with a quick fade.
-- **Foot:** Foot has no native transition settings and keeps its cursor steady. Its windows get MangoWM's open/close, scroller, tag, focus, and overview motion automatically.
+- **Foot:** Foot has no native transition settings and keeps its cursor steady. Its windows get MangoWM's open/close, scroller, tag, focus, and overview motion automatically. The terminal background is frosted: `alpha=0.88` (`alpha-mode=default`, so text stays opaque) with compositor-side blur (`blur=1`, radius `6`). Layer blur stays off, so Waybar remains sharp; Foot's own `blur` option is not needed.
 - **Waybar:** explicitly excluded from layer animations, so the bars stay still when MangoWM reloads or restarts them.
 - **ly:** slow ColorMix (`60 ms` frames) using the black, bright-black, and black palette entries, so the background flows in dark olive/black while the solid login box and lime border stay crisp.
 
